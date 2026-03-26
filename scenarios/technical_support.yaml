@@ -1,0 +1,79 @@
+# 技术问题排查场景配置
+
+name: technical_support
+description: 技术问题排查场景配置
+
+# 触发关键词
+trigger_words:
+  - "技术问题"
+  - "故障排除"
+  - "报错"
+  - "无法连接"
+  - "网络问题"
+  - "API调用"
+  - "权限问题"
+
+# 问题识别
+problem_types:
+  - "网络连接问题"
+  - "API调用失败"
+  - "权限不足"
+  - "资源耗尽"
+  - "服务不可用"
+  - "数据处理错误"
+
+# 响应模板
+response_templates:
+  network_troubleshooting:
+    title: "网络连接问题排查"
+    content: |
+      网络连接问题排查步骤：
+      1. 检查本地网络：`ping 8.8.8.8`
+      2. 检查服务可用性：`curl -v https://api.openclaw.ai`
+      3. 查看防火墙配置：`iptables -L`
+      4. 检查代理设置：`env | grep proxy`
+
+    example: "我无法连接到OpenClaw API"
+
+  api_troubleshooting:
+    title: "API调用问题排查"
+    content: |
+      API调用问题排查步骤：
+      1. 检查API密钥：`cat ~/.openclaw/.env`
+      2. 验证API端点：`curl -H "Authorization: Bearer $API_KEY" https://api.openclaw.ai/v1/status`
+      3. 查看请求日志：`cat ~/.openclaw/logs/api.log`
+      4. 检查API限制：`curl https://api.openclaw.ai/v1/rate_limit`
+
+    example: "我的API调用失败了"
+
+  permission_troubleshooting:
+    title: "权限问题排查"
+    content: |
+      权限问题排查步骤：
+      1. 检查文件权限：`ls -l ~/.openclaw`
+      2. 验证用户组：`groups`
+      3. 检查sudo权限：`sudo -l`
+      4. 重置权限：`chmod -R 755 ~/.openclaw`
+
+    example: "我没有权限操作OpenClaw"
+
+# 建议生成策略
+suggestion_strategy:
+  - "提供诊断命令"
+  - "分步骤指导"
+  - "包含测试方法"
+  - "给出解决方案"
+
+# 上下文要求
+context_requirements:
+  - "错误代码"
+  - "操作历史"
+  - "系统日志"
+  - "权限信息"
+
+# 后续行动
+follow_up_actions:
+  - "验证解决方案"
+  - "记录问题原因"
+  - "更新配置"
+  - "优化系统"

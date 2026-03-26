@@ -1,0 +1,83 @@
+# 系统管理场景配置
+
+name: system_management
+description: OpenClaw系统管理场景配置
+
+# 触发关键词
+trigger_words:
+  - "OpenClaw系统"
+  - "系统启动"
+  - "系统停止"
+  - "系统重启"
+  - "配置文件"
+  - "系统状态"
+  - "系统管理"
+  - "系统配置"
+  - "系统运行"
+  - "系统性能"
+  - "系统安全"
+  - "检查系统状态"
+  - "无法启动"
+
+# 问题识别
+problem_types:
+  - "系统启动问题"
+  - "系统配置问题"
+  - "系统运行问题"
+  - "系统性能问题"
+  - "系统安全问题"
+
+# 响应模板
+response_templates:
+  system_status_check:
+    title: "系统状态检查"
+    content: |
+      请按以下步骤检查系统状态：
+      1. 查看系统日志：`tail -20 ~/.openclaw/logs/main.log`
+      2. 检查进程运行：`ps aux | grep openclaw`
+      3. 验证网络连接：`ping openclaw.example.com`
+
+    example: "帮我检查一下OpenClaw系统的状态"
+
+  configuration_check:
+    title: "配置文件检查"
+    content: |
+      配置文件位置：`~/.openclaw/config.yaml`
+      检查步骤：
+      1. 验证配置语法：`yamlint ~/.openclaw/config.yaml`
+      2. 检查必填字段：确认API密钥、地址等配置
+      3. 备份当前配置：`cp ~/.openclaw/config.yaml ~/.openclaw/config.yaml.backup`
+
+    example: "我的配置文件有问题，帮我检查一下"
+
+  service_restart:
+    title: "服务重启"
+    content: |
+      重启OpenClaw服务的步骤：
+      1. 停止服务：`systemctl stop openclaw`
+      2. 等待10秒：`sleep 10`
+      3. 启动服务：`systemctl start openclaw`
+      4. 检查状态：`systemctl status openclaw`
+
+    example: "我需要重启OpenClaw服务"
+
+# 建议生成策略
+suggestion_strategy:
+  - "提供具体命令"
+  - "分步骤指导"
+  - "包含备用方案"
+  - "给出预期结果"
+
+# 上下文要求
+context_requirements:
+  - "系统版本"
+  - "错误信息"
+  - "操作权限"
+  - "网络环境"
+
+# 后续行动
+follow_up_actions:
+  - "验证操作结果"
+  - "记录解决过程"
+  - "更新系统配置"
+  - "生成优化建议"

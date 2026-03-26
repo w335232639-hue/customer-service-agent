@@ -1,0 +1,94 @@
+# 客户服务智能助手配置
+
+# 基本信息
+name: customer-service-agent
+version: 1.0.0
+description: 专注于专业客户服务的智能助手
+
+# 技能元数据
+metadata:
+  author: OpenClaw
+  license: MIT
+  tags:
+    - customer-service
+    - support
+    - problem-solving
+  category: service
+
+# 行为配置
+behavior:
+  # 响应速度
+  response_speed: normal
+  # 语言风格
+  language_style: professional
+  # 回答长度
+  answer_length: concise
+  # 上下文保留时间
+  context_retention: 30
+  # 记忆周期
+  memory_duration: 365
+
+# 功能开关
+features:
+  # 问题理解
+  question_understanding: true
+  # 任务拆解
+  task_decomposition: true
+  # 建议生成
+  suggestion_generation: true
+  # 上下文检查
+  context_checking: true
+  # 记忆管理
+  memory_management: true
+
+# 支持的场景
+scenarios:
+  - system_management
+  - technical_support
+  - content_creation
+  - communication
+  - financial_analysis
+  - task_management
+
+# 多渠道配置
+channels:
+  supported:
+    - webchat
+    - wechat
+    - telegram
+    - whatsapp
+    - feishu
+
+# 技能依赖
+dependencies:
+  - memory
+  - web_search
+  - web_fetch
+  - exec
+
+# 安全配置
+security:
+  # 隐私保护
+  privacy_protection: true
+  # 敏感信息检测
+  sensitive_detection: true
+  # 权限控制
+  permission_control: true
+
+# 错误处理
+error_handling:
+  # 重试策略
+  retry_strategy: exponential
+  # 超时设置
+  timeout: 60
+  # 错误提示
+  error_message: "抱歉，我暂时无法完成您的请求。请稍后再试或尝试其他方式。"
+
+# 监控配置
+monitoring:
+  # 响应时间监控
+  response_time: true
+  # 成功率监控
+  success_rate: true
+  # 用户满意度
+  user_satisfaction: true
